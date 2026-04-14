@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ppt_techstyle_smoke</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; margin: 24px; color: #0f172a; }
+    .ok { color: #0f9d58; }
+    .bad { color: #d93025; }
+    table { border-collapse: collapse; width: 100%; margin-top: 16px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; vertical-align: top; }
+    th { background: #f8fafc; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 16px; overflow: auto; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>ppt_techstyle_smoke</h1>
+  <p>Status:
+    <span class="bad">failed</span>
+  </p>
+  <p>Duration: 3.5s</p>
+  <p>Artifact: none</p>
+  <table>
+    <thead>
+      <tr><th>Check</th><th>Result</th><th>Detail</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>max_duration_sec</td><td style='color:#0f9d58;font-weight:700'>PASS</td><td>actual=3.5s limit=300s</td></tr><tr><td>artifact_exists</td><td style='color:#d93025;font-weight:700'>FAIL</td><td>artifact was not pulled</td></tr>
+    </tbody>
+  </table>
+  <h2>Command Output</h2>
+  <pre>Permission denied, please try again.
+Permission denied, please try again.
+operator@64.186.239.101: Permission denied (publickey,password).
+</pre>
+</body>
+</html>

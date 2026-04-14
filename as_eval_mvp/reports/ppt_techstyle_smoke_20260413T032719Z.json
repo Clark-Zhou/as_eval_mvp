@@ -1,0 +1,39 @@
+{
+  "case_id": "ppt_techstyle_smoke",
+  "description": "Run a remote PPT generator on AIStation and validate the pulled .pptx with basic rule checks.",
+  "run_id": "ppt_techstyle_smoke_20260413T032719Z",
+  "status": "failed",
+  "duration_sec": 3.4592089653015137,
+  "target": {
+    "host": "64.186.239.101",
+    "port": 22033,
+    "user": "operator"
+  },
+  "command": {
+    "remote_command": "python3 /home/operator/make_claude_codex_techstyle_ppt.py",
+    "ssh_cmd": "ssh -p 22033 -o StrictHostKeyChecking=accept-new operator@64.186.239.101 'python3 /home/operator/make_claude_codex_techstyle_ppt.py'",
+    "scp_cmd": null
+  },
+  "artifact": {
+    "remote_path": "/home/operator/claude_code_vs_codex_techstyle_beginner_intro_v2_10min.pptx",
+    "local_path": null
+  },
+  "checks": {
+    "passed": false,
+    "results": [
+      {
+        "name": "max_duration_sec",
+        "passed": true,
+        "detail": "actual=3.5s limit=300s"
+      },
+      {
+        "name": "artifact_exists",
+        "passed": false,
+        "detail": "artifact was not pulled"
+      }
+    ]
+  },
+  "logs": {
+    "combined_output": "Permission denied, please try again.\r\r\nPermission denied, please try again.\r\r\noperator@64.186.239.101: Permission denied (publickey,password).\r\r\n"
+  }
+}

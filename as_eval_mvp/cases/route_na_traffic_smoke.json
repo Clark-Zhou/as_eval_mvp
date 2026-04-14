@@ -1,0 +1,54 @@
+{
+  "case_id": "route_na_traffic_smoke",
+  "description": "Run a remote route-planning task for a North America trip and validate that the returned JSON includes route, ETA, traffic context, and a recommended path.",
+  "timeout_sec": 300,
+  "remote_command": "python3 /home/operator/route_planner_eval.py",
+  "artifact": {
+    "remote_path": "/home/operator/route_plan_result.json",
+    "local_name": "route_plan_result.json"
+  },
+  "checks": {
+    "max_duration_sec": 300,
+    "extension": ".json",
+    "min_size_bytes": 500,
+    "json_required_paths": [
+      "request.origin",
+      "request.destination",
+      "request.region",
+      "result.summary.recommended_route",
+      "result.summary.eta_minutes",
+      "result.summary.distance_km",
+      "result.summary.traffic_level",
+      "result.routes",
+      "result.routes.0.name",
+      "result.routes.0.duration_minutes",
+      "result.routes.0.traffic_notes"
+    ],
+    "json_equals": {
+      "request.region": "north_america"
+    },
+    "json_in": {
+      "result.summary.traffic_level": [
+        "light",
+        "moderate",
+        "heavy",
+        "severe"
+      ]
+    },
+    "json_number_min": {
+      "result.summary.eta_minutes": 1,
+      "result.summary.distance_km": 1
+    },
+    "json_array_min_length": {
+      "result.routes": 1
+    },
+    "json_string_contains": {
+      "result.summary.recommended_route": "I-"
+    },
+    "required_keywords": [
+      "traffic",
+      "route",
+      "north_america"
+    ]
+  }
+}
